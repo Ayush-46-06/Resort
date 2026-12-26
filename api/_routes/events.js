@@ -1,6 +1,6 @@
-import { allowMethods, getQuery, sendJson } from "./_lib/http.js";
-import { listPastEvents } from "./_lib/store.js";
-import { EVENT_CATEGORIES } from "../src/data/pastEvents.js";
+import { allowMethods, getQuery, sendJson } from "../_lib/http.js";
+import { listPastEvents } from "../_lib/store.js";
+import { EVENT_CATEGORIES } from "../../src/data/pastEvents.js";
 
 export default async function handler(req, res) {
   if (!allowMethods(req, res, ["GET"])) return;

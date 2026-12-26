@@ -1,19 +1,19 @@
 import crypto from "node:crypto";
-import { requireAdmin } from "../_lib/auth.js";
+import { requireAdmin } from "../../_lib/auth.js";
 import {
   allowMethods,
   cleanText,
   getQuery,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
+} from "../../_lib/http.js";
 import {
   createPackage,
   deletePackage,
   listPackages,
   reorderPackages,
   updatePackage,
-} from "../_lib/store.js";
+} from "../../_lib/store.js";
 
 function slugify(str) {
   return (

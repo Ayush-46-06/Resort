@@ -2,7 +2,7 @@ import {
   setSessionCookie,
   signJwt,
   verifyHashedSecret,
-} from "../_lib/auth.js";
+} from "../../_lib/auth.js";
 import {
   allowMethods,
   checkRateLimit,
@@ -10,8 +10,8 @@ import {
   isValidEmail,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
-import { findAdminByEmail, listAdmins, updateAdmin } from "../_lib/store.js";
+} from "../../_lib/http.js";
+import { findAdminByEmail, listAdmins, updateAdmin } from "../../_lib/store.js";
 
 export default async function handler(req, res) {
   if (!allowMethods(req, res, ["POST"])) return;

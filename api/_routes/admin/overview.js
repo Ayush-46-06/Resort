@@ -1,5 +1,5 @@
-import { requireAdmin } from "../_lib/auth.js";
-import { allowMethods, sendJson } from "../_lib/http.js";
+import { requireAdmin } from "../../_lib/auth.js";
+import { allowMethods, sendJson } from "../../_lib/http.js";
 import {
   getStorageInfo,
   listBookings,
@@ -12,7 +12,7 @@ import {
   listServiceThemes,
   listSpaces,
   listTestimonials,
-} from "../_lib/store.js";
+} from "../../_lib/store.js";
 
 export default async function handler(req, res) {
   if (!allowMethods(req, res, ["GET"])) return;

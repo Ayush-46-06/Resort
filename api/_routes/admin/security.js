@@ -2,14 +2,14 @@ import {
   hashSecret,
   requireAdmin,
   verifyHashedSecret,
-} from "../_lib/auth.js";
+} from "../../_lib/auth.js";
 import {
   allowMethods,
   cleanText,
   getQuery,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
+} from "../../_lib/http.js";
 import {
   deleteAdmin,
   findAdminById,
@@ -17,7 +17,7 @@ import {
   listAdmins,
   setSetting,
   updateAdmin,
-} from "../_lib/store.js";
+} from "../../_lib/store.js";
 
 function maskSecret(str) {
   const s = String(str || "");

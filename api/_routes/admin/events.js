@@ -1,12 +1,12 @@
 import crypto from "node:crypto";
-import { requireAdmin } from "../_lib/auth.js";
+import { requireAdmin } from "../../_lib/auth.js";
 import {
   allowMethods,
   cleanText,
   getQuery,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
+} from "../../_lib/http.js";
 import {
   createPastEvent,
   deletePastEvent,
@@ -14,7 +14,7 @@ import {
   promoteEventToHero,
   removeEventFromHero,
   updatePastEvent,
-} from "../_lib/store.js";
+} from "../../_lib/store.js";
 
 function sanitizeImage(value, fallback = "/images/hero/royal-weddings.jpg") {
   const raw = String(value || "").trim();

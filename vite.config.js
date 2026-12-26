@@ -1,4 +1,3 @@
-import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import react from '@vitejs/plugin-react'
@@ -6,14 +5,15 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv } from 'vite'
 
 /**
- * Local dev plugin that mounts Vercel Serverless Functions (/api/*.js)
- * directly inside `npm run dev` and loads .env variables into process.env.
+ * Local dev plugin that mirrors Vercel production routing 1-to-1:
+ *   /api/admin/* -> api/admin.js
+ *   /api/*       -> api/index.js
+ * Total Vercel Serverless Functions = 2 (well within Hobby plan's 12-function limit!).
  */
 function localVercelApiPlugin() {
   return {
     name: 'local-vercel-api',
     configResolved(config) {
-      // Load ALL .env vars (including non-VITE_ secrets) for local /api/* handlers
       const env = loadEnv(config.mode, process.cwd(), '')
       for (const [key, value] of Object.entries(env)) {
         if (process.env[key] === undefined) {
@@ -27,27 +27,16 @@ function localVercelApiPlugin() {
           return next()
         }
 
-        const cleanPath = req.url.split('?')[0].replace(/^\/+/, '').replace(/\/+$/, '')
-        const candidate = path.resolve(process.cwd(), `${cleanPath}.js`)
-        const apiRoot = path.resolve(process.cwd(), 'api')
-
-        if (!candidate.startsWith(apiRoot) || !fs.existsSync(candidate)) {
-          res.statusCode = 404
-          res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ ok: false, error: `API route /${cleanPath} not found` }))
-          return
-        }
+        const cleanPath = req.url.split('?')[0]
+        const targetFile =
+          cleanPath === '/api/admin' || cleanPath.startsWith('/api/admin/')
+            ? 'api/admin.js'
+            : 'api/index.js'
+        const candidate = path.resolve(process.cwd(), targetFile)
 
         try {
           const mod = await import(`${pathToFileURL(candidate).href}?t=${Date.now()}`)
-          const handler = mod.default
-          if (typeof handler !== 'function') {
-            res.statusCode = 500
-            res.setHeader('Content-Type', 'application/json')
-            res.end(JSON.stringify({ ok: false, error: 'Invalid API handler export' }))
-            return
-          }
-          await handler(req, res)
+          await mod.default(req, res)
         } catch (err) {
           console.error('[local-api-error]', cleanPath, err)
           if (!res.headersSent) {

@@ -5,11 +5,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/**/*.js": {
+    "api/*.js": {
       "maxDuration": 15
     }
   },
   "rewrites": [
+    { "source": "/api/admin/:route*", "destination": "/api/admin?__route=:route*" },
+    { "source": "/api/:route*", "destination": "/api/index?__route=:route*" },
     {
       "source": "/((?!api/|assets/|images/|favicon\\.svg|icons\\.svg|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"

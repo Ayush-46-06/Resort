@@ -1,4 +1,4 @@
-import { allowMethods, sendJson } from "./_lib/http.js";
+import { allowMethods, sendJson } from "../_lib/http.js";
 import {
   getStorageInfo,
   listHeroSlides,
@@ -7,7 +7,7 @@ import {
   listServices,
   listServiceThemes,
   listSpaces,
-} from "./_lib/store.js";
+} from "../_lib/store.js";
 
 export default async function handler(req, res) {
   if (!allowMethods(req, res, ["GET"])) return;

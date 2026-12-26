@@ -1,10 +1,10 @@
-import { allowMethods, getQuery, sendJson } from "./_lib/http.js";
-import { listPackages, listServices, listServiceThemes, listSpaces } from "./_lib/store.js";
+import { allowMethods, getQuery, sendJson } from "../_lib/http.js";
+import { listPackages, listServices, listServiceThemes, listSpaces } from "../_lib/store.js";
 import {
   BRAND,
   FAQS,
   INFRASTRUCTURE_PILLARS,
-} from "../src/data/resortData.js";
+} from "../../src/data/resortData.js";
 
 export default async function handler(req, res) {
   if (!allowMethods(req, res, ["GET"])) return;

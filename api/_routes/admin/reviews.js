@@ -1,12 +1,12 @@
-import { requireAdmin } from "../_lib/auth.js";
+import { requireAdmin } from "../../_lib/auth.js";
 import {
   allowMethods,
   cleanText,
   getQuery,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
-import { deleteTestimonial, updateTestimonialStatus } from "../_lib/store.js";
+} from "../../_lib/http.js";
+import { deleteTestimonial, updateTestimonialStatus } from "../../_lib/store.js";
 
 const VALID_STATUSES = ["pending", "approved", "rejected"];
 

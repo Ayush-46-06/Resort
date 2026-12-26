@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { requireAdmin } from "../_lib/auth.js";
-import { allowMethods, sendJson } from "../_lib/http.js";
+import { requireAdmin } from "../../_lib/auth.js";
+import { allowMethods, sendJson } from "../../_lib/http.js";
 
 /**
  * Generates short-lived HMAC-SHA1 upload signature parameters so the Admin Dashboard

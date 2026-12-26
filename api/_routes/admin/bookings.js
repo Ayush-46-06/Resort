@@ -1,17 +1,17 @@
-import { requireAdmin } from "../_lib/auth.js";
+import { requireAdmin } from "../../_lib/auth.js";
 import {
   allowMethods,
   cleanText,
   getQuery,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
+} from "../../_lib/http.js";
 import {
   deleteBooking,
   updateBooking,
   updateInquiry,
   updateQuote,
-} from "../_lib/store.js";
+} from "../../_lib/store.js";
 
 const VALID_STATUSES = ["pending", "contacted", "confirmed", "cancelled"];
 

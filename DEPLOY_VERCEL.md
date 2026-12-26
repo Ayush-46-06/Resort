@@ -2,7 +2,7 @@
 
 Everything lives in **one single Vercel project**:
 - **Frontend**: React 19 + Vite + Tailwind CSS v4 → built into `dist/`
-- **Backend**: 17 Vercel Node.js Serverless Functions inside `/api/` (auto-deployed alongside the frontend — zero separate server needed!)
+- **Backend**: 2 Vercel Node.js Serverless Function routers (`api/index.js` and `api/admin.js`, dispatching all 23 route handlers from `api/_routes/` via `vercel.json` rewrites) — stays well within the **Vercel Hobby plan's 12-function limit (2 / 12)**.
 
 ## 1. API Endpoints Auto-Deployed by Vercel
 

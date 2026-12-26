@@ -5,8 +5,8 @@ import {
   rangesOverlap,
   readJsonBody,
   sendJson,
-} from "./_lib/http.js";
-import { listBookings } from "./_lib/store.js";
+} from "../_lib/http.js";
+import { listBookings } from "../_lib/store.js";
 
 export default async function handler(req, res) {
   if (!allowMethods(req, res, ["POST"])) return;

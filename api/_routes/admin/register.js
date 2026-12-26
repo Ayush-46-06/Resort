@@ -5,7 +5,7 @@ import {
   setSessionCookie,
   signJwt,
   verifyHashedSecret,
-} from "../_lib/auth.js";
+} from "../../_lib/auth.js";
 import {
   allowMethods,
   checkRateLimit,
@@ -13,8 +13,8 @@ import {
   isValidEmail,
   readJsonBody,
   sendJson,
-} from "../_lib/http.js";
-import { createAdmin, findAdminByEmail, getSetting } from "../_lib/store.js";
+} from "../../_lib/http.js";
+import { createAdmin, findAdminByEmail, getSetting } from "../../_lib/store.js";
 
 function safeCompareText(a, b) {
   const bufA = Buffer.from(String(a));
